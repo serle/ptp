@@ -1,0 +1,41 @@
+[package]
+name = "ptpsyncd"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "ptpsyncd"
+path = "src/lib.rs"
+
+[features]
+# DPDK support (automatically enabled if DPDK is detected during build)
+dpdk = []
+
+[[bin]]
+name = "ptpsyncd"
+path = "src/main.rs"
+
+[dependencies]
+libptp.workspace = true
+libvfio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tokio.workspace = true
+async-trait.workspace = true
+libc.workspace = true
+nix.workspace = true
+pid.workspace = true
+interprocess.workspace = true
+sd-notify.workspace = true
+
+[build-dependencies]
+bindgen = "0.71"  # Supports unsafe extern blocks for edition 2024
+pkg-config = "0.3"

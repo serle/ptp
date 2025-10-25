@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = [
+    "ptpsyncd",
+    "ptpctl",
+    "libptp",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/ptp"
+
+[workspace.dependencies]
+# Shared dependencies
+anyhow = "1"
+thiserror = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+
+# PTP/Time handling
+libc = "0.2"
+nix = { version = "0.29", features = ["ioctl", "time"] }
+
+# PID controller
+pid = "4"
+
+# IPC
+interprocess = "2"
+
+# systemd integration
+sd-notify = "0.4"
+
+# DPDK (conditional - only for ptpsyncd)
+# dpdk = { version = "0.2", optional = true }
+
+# Internal dependencies
+libptp = { path = "libptp" }
+libvfio = { path = "../vfio/libvfio" }

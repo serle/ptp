@@ -1,0 +1,58 @@
+# ptpsyncd configuration
+# Updated for vfiod DPDK primary/ptpsyncd secondary architecture
+
+[sync]
+# Sync method: "local" (to CLOCK_REALTIME) or "network" (PTP from network)
+method = "local"
+
+# For network mode, specify the master device that is synced to network grandmaster
+# (via ptp4l or hardware PTP). All other devices will sync to this device.
+# Example: network_master_device = "/dev/ptp0"
+# network_master_device = "/dev/ptp0"
+
+# Sync interval in milliseconds
+interval_ms = 1000
+
+# Sync threshold in nanoseconds (accuracy target)
+sync_threshold_ns = 100
+
+[servo]
+# PI controller gains
+kp = 0.7  # Proportional gain
+ki = 0.3  # Integral gain
+
+[discovery]
+# Auto-discover all PTP devices
+auto_discover = true
+
+# Optional: exclude specific devices
+# exclude = ["ptp1", "ptp5"]
+
+[backend]
+# Preferred backend: "kernel", "dpdk", or "auto"
+# kernel: Use ioctl on /dev/ptp* (works for physical and virtual PHC)
+# dpdk: Use DPDK APIs for direct hardware access (VFIO devices)
+# auto: Try dpdk first, fall back to kernel
+preferred = "auto"
+
+[dpdk]
+# DPDK backend configuration
+#
+# Architecture:
+# - vfiod runs as DPDK primary process and manages port initialization
+# - ptpsyncd runs as DPDK secondary process and uses timesync APIs only
+# - vfiod allocates devices on demand and notifies ptpsyncd of available clocks
+
+# Socket path for vfiod daemon (for querying DPDK clocks)
+vfiod_socket = "/var/run/vfiod.sock"
+
+# Socket path for vfiod notifications (for real-time clock availability updates)
+vfiod_notify_socket = "/var/run/vfiod-ptp-notify.sock"
+
+# DPDK file prefix (must match vfiod's primary process)
+# This is automatically determined by querying vfiod
+# file_prefix = "vfiod"
+
+[logging]
+# Log level: "trace", "debug", "info", "warn", "error"
+level = "info"

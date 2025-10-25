@@ -1,0 +1,21 @@
+[package]
+name = "ptpctl"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ptpctl"
+path = "src/main.rs"
+
+[dependencies]
+libptp.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+colored.workspace = true
+serde_json.workspace = true
+interprocess.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
